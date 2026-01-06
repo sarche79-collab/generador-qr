@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de QR para Drive</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #e9ecef; margin: 0; }
+        .container { background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 90%; max-width: 450px; }
+        h2 { color: #333; margin-bottom: 10px; }
+        input { width: 100%; padding: 12px; margin: 20px 0; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 14px; transition: border-color 0.3s; }
+        input:focus { border-color: #4285F4; outline: none; }
+        
+        .button-group { display: flex; gap: 10px; justify-content: center; }
+        
+        button { border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.3s; }
+        
+        .btn-generate { background-color: #4285F4; color: white; flex: 2; }
+        .btn-generate:hover { background-color: #357ae8; }
+        
+        .btn-clear { background-color: #f1f3f4; color: #5f6368; flex: 1; border: 1px solid #dadce0; }
+        .btn-clear:hover { background-color: #e8eaed; }
+
+        #qrcode { margin-top: 25px; display: flex; justify-content: center; min-height: 200px; align-items: center; border: 2px dashed #eee; border-radius: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Generador de QR</h2>
+    <p style="color: #666;">Pega tu enlace de Google Drive:</p>
+    
+    <input type="text" id="driveLink" placeholder="https://drive.google.com/...">
+    
+    <div class="button-group">
+        <button class="btn-generate" onclick="generateQR()">Generar QR</button>
+        <button class="btn-clear" onclick="clearAll()">Limpiar</button>
+    </div>
+    
+    <div id="qrcode">
+        <span style="color: #ccc;">El código aparecerá aquí</span>
+    </div>
+</div>
+
+<script>
+    const qrcodeContainer = document.getElementById("qrcode");
+    const inputField = document.getElementById("driveLink");
+
+    function generateQR() {
+        const link = inputField.value.trim();
+
+        if (link !== "") {
+            qrcodeContainer.innerHTML = ""; // Limpiar contenedor
+            new QRCode(qrcodeContainer, {
+                text: link,
+                width: 200,
+                height: 200,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        } else {
+            alert("Por favor, ingresa un enlace.");
+        }
+    }
+
+    function clearAll() {
+        inputField.value = ""; // Borrar texto del input
+        qrcodeContainer.innerHTML = '<span style="color: #ccc;">El código aparecerá aquí</span>'; // Resetear visualmente
+    }
+</script>
+
+</body>
+</html>
